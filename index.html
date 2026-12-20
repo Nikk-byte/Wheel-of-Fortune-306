@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131c">
+  <title>Колесо фортуны — 306</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <button class="brand-mark" id="secretToggle" type="button" aria-pressed="true" title="Секретное правило включено" aria-label="Переключить секретное правило">✦</button>
+        <a class="brand-title" href="#" data-page="home" aria-label="На главную"><strong>Колесо фортуны</strong><small>ГРУППА 306</small></a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav">
+        <button class="nav-link active" data-page="home">Колесо</button>
+        <button class="nav-link" data-page="people">Участники</button>
+        <button class="nav-link" data-page="teams">Команды</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="page-heading">
+          <div><p class="eyebrow">СЛУЧАЙНЫЙ ВЫБОР</p><h1>Кто сегодня в деле?</h1>
+            <p class="muted">Запусти колесо и доверь выбор случаю.</p></div>
+          <div class="count-pill"><span class="live-dot"></span><strong id="activeCount">28</strong> активны</div>
+        </div>
+
+        <div class="wheel-layout">
+          <section class="panel wheel-panel">
+            <div class="wheel-wrap">
+              <div class="pointer" aria-hidden="true"></div>
+              <canvas id="wheelCanvas" width="720" height="720" aria-label="Колесо участников"></canvas>
+              <div class="wheel-center"><span>306</span><small>FORTUNA</small></div>
+            </div>
+            <div class="wheel-controls">
+              <label class="field-label" for="pickCount">Сколько человек выбрать?</label>
+              <div class="spin-row">
+                <input id="pickCount" type="number" min="1" max="28" value="1">
+                <button class="primary-btn" id="spinButton"><span>⟳</span> Крутить колесо</button>
+              </div>
+              <div class="wheel-options">
+                <label class="option-switch" for="removeWinnersToggle">
+                  <span><strong>Убирать выпавших с колеса</strong><small>Если выключено, выпавшие остаются видимыми до конца розыгрыша.</small></span>
+                  <span class="switch"><input id="removeWinnersToggle" type="checkbox" checked><span class="switch-track"></span></span>
+                </label>
+              </div>
+              <p class="hint" id="spinHint">Участники не будут повторяться в рамках одного выбора.</p>
+            </div>
+          </section>
+
+          <aside class="side-column">
+            <section class="panel mini-panel">
+              <div class="panel-title"><div><p class="eyebrow">ТЕКУЩИЙ РОЗЫГРЫШ</p><h2>Результаты</h2></div><span class="result-icon">✧</span></div>
+              <div id="roundResults" class="empty-state"><span class="empty-icon">◎</span><p>Пока никого не выбрали</p><small>Результаты появятся здесь после вращения.</small></div>
+              <button class="secondary-btn full" id="resetRound" disabled>Начать новый выбор</button>
+            </section>
+            <section class="panel mini-panel quick-panel">
+              <p class="eyebrow">БЫСТРЫЕ ДЕЙСТВИЯ</p>
+              <button class="action-row" data-page="people"><span class="action-icon">☷</span><span><strong>Участники</strong><small>Изменить активный состав</small></span><span class="chevron">›</span></button>
+              <button class="action-row" data-page="teams"><span class="action-icon">♧</span><span><strong>Разделить на команды</strong><small>Случайно распределить группу</small></span><span class="chevron">›</span></button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-people">
+        <div class="page-heading">
+          <div><p class="eyebrow">УПРАВЛЕНИЕ СПИСКОМ</p><h1>Участники группы</h1>
+            <p class="muted">Выключенные участники остаются в списке, но не участвуют в выборе.</p></div>
+          <div class="count-pill"><span class="live-dot"></span><strong id="peopleCount">28 / 28</strong> активны</div>
+        </div>
+        <section class="panel people-panel">
+          <div class="toolbar">
+            <div class="search-box"><span>⌕</span><input id="searchPeople" type="search" placeholder="Найти участника…"></div>
+            <div class="toolbar-actions">
+              <button class="text-btn" id="enableAll">Включить всех</button>
+              <button class="text-btn" id="disableAll">Отключить всех</button>
+            </div>
+          </div>
+          <div class="people-grid" id="peopleList"></div>
+          <div class="add-person">
+            <input id="newPerson" type="text" maxlength="60" placeholder="Имя и фамилия нового участника">
+            <button class="primary-btn" id="addPerson">＋ Добавить</button>
+          </div>
+          <p class="hint">Изменения сохраняются в этом браузере автоматически. Основной список можно редактировать в любое время.</p>
+        </section>
+      </section>
+
+      <section class="page" id="page-teams">
+        <div class="page-heading">
+          <div><p class="eyebrow">СЛУЧАЙНОЕ РАСПРЕДЕЛЕНИЕ</p><h1>Разделение на команды</h1>
+            <p class="muted">Распредели активных участников по командам без повторений.</p></div>
+          <div class="count-pill"><span class="live-dot"></span><strong id="teamActiveCount">28</strong> активны</div>
+        </div>
+        <section class="panel team-controls">
+          <div class="team-setting"><label class="field-label" for="teamCount">Количество команд</label>
+            <div class="number-control"><button id="teamMinus" aria-label="Меньше команд">−</button><input id="teamCount" type="number" min="2" max="28" value="2"><button id="teamPlus" aria-label="Больше команд">＋</button></div>
+          </div>
+          <button class="primary-btn" id="makeTeams">Перемешать и распределить</button>
+        </section>
+        <div id="teamsOutput" class="teams-output">
+          <div class="empty-large"><span>♧</span><h3>Команды ещё не созданы</h3><p>Выбери количество команд и нажми кнопку распределения.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-result">
+        <div class="result-page panel">
+          <p class="eyebrow">РОЗЫГРЫШ ЗАВЕРШЁН</p>
+          <div class="confetti-mark">✦</div>
+          <h1>Ваш выбор!</h1>
+          <p class="muted">Вот кто выпал в этот раз.</p>
+          <div id="finalResults" class="final-results"></div>
+          <div class="result-actions">
+            <button class="primary-btn" id="resultAgain">Новый выбор</button>
+            <button class="secondary-btn" id="backHome">На главную</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>КОЛЕСО ФОРТУНЫ · 306</span><span>Сделано для вашей группы ✦</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
